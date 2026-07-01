@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3307/rentvideo?createDatabaseIfNotExist=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:rentvideo}
+    password: ${DB_PASSWORD:rentvideo}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+
+app:
+  jwt:
+    # Override in every deployed environment. Must be at least 32 bytes after Base64 decoding.
+    secret: ${JWT_SECRET:VGhpc0lzQURldmVsb3BtZW50SldUU2VjcmV0S2V5VGhhdE11c3RCZVJlcGxhY2Vk}
+    expiration: ${JWT_EXPIRATION:86400000}
